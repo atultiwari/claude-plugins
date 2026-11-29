@@ -70,7 +70,7 @@ if ($present) {
   Add-Content -Path $keys -Value $CoordinatorKey
   if ($keys -eq $adminKeys) { icacls $keys /inheritance:r /grant "Administrators:F" /grant "SYSTEM:F" | Out-Null }
 } else { throw "Without the key the coordinator cannot connect." }
-Write-Host "key file sshd uses for $env:USERNAME: $keys"
+Write-Host "key file sshd uses for $($env:USERNAME): $keys"
 
 Step "4. Python"
 function Find-Python { $c = Get-Command py -ErrorAction SilentlyContinue; if (-not $c) { $c = Get-Command python -ErrorAction SilentlyContinue }; $c }
