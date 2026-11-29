@@ -8,6 +8,10 @@ A small Claude Code plugin marketplace.
 
 ## Install
 
+Full guide for macOS, Windows, a VPS, the terminal and the Claude desktop app: [INSTALL.md](INSTALL.md).
+
+Quick start:
+
 In Claude Code:
 
 ```

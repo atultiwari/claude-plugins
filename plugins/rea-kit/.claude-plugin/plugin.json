@@ -1,8 +1,17 @@
 {
   "name": "rea-kit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Study an app with REA, rebuild some or all of it, verify the rebuild against the original, fix the original's proven errors, and run the work across several machines.",
-  "author": { "name": "atultiwari" },
+  "author": {
+    "name": "atultiwari"
+  },
   "license": "MIT",
-  "keywords": ["reverse-engineering", "rea", "clean-room", "rebuild", "verification", "multi-machine"]
+  "keywords": [
+    "reverse-engineering",
+    "rea",
+    "clean-room",
+    "rebuild",
+    "verification",
+    "multi-machine"
+  ]
 }

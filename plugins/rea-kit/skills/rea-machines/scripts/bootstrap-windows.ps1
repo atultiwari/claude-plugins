@@ -53,15 +53,24 @@ if ($Mode -ne "Tunnel") {
 } else { Write-Host "Tunnel mode: no inbound port is opened." }
 
 Step "3. The coordinator's key"
-if ($admin) { $keys = "C:\ProgramData\ssh\administrators_authorized_keys" } else { $keys = "$env:USERPROFILE\.ssh\authorized_keys" }
-New-Item -ItemType File -Force -Path $keys -ErrorAction SilentlyContinue | Out-Null
-if (-not (Select-String -Path $keys -SimpleMatch $CoordinatorKey -Quiet)) {
-  if (Ask "Allow the coordinator's key to sign in to this PC as $env:USERNAME?") {
-    Add-Content -Path $keys -Value $CoordinatorKey
-    if ($keys -like "C:\ProgramData*") { icacls $keys /inheritance:r /grant "Administrators:F" /grant "SYSTEM:F" | Out-Null }
-  } else { throw "Without the key the coordinator cannot connect." }
-}
-Write-Host "key file: $keys"
+# sshd reads administrators' keys from ProgramData only while sshd_config has "Match Group administrators" active.
+$adminKeys = "C:\ProgramData\ssh\administrators_authorized_keys"
+$userKeys = "$env:USERPROFILE\.ssh\authorized_keys"
+$cfg = "C:\ProgramData\ssh\sshd_config"
+$useAdminFile = $admin -and (Test-Path $cfg) -and (Select-String -Path $cfg -Pattern '^\s*Match Group administrators' -Quiet)
+if ($useAdminFile) { $keys = $adminKeys } else { $keys = $userKeys }
+$keyBody = ($CoordinatorKey -split '\s+')[1]                    # compare the key itself, not its comment
+$present = (Test-Path $keys) -and (Select-String -Path $keys -SimpleMatch $keyBody -Quiet)
+if ($present) {
+  Write-Host "The coordinator's key is already allowed."
+} elseif (Ask "Allow the coordinator's key to sign in to this PC as $env:USERNAME?") {
+  $dir = Split-Path $keys
+  if (-not (Test-Path $dir)) { New-Item -ItemType Directory -Path $dir | Out-Null }
+  if (Test-Path $keys) { Copy-Item -Path $keys -Destination "$keys.rea-backup" -Force }   # never truncate: append only
+  Add-Content -Path $keys -Value $CoordinatorKey
+  if ($keys -eq $adminKeys) { icacls $keys /inheritance:r /grant "Administrators:F" /grant "SYSTEM:F" | Out-Null }
+} else { throw "Without the key the coordinator cannot connect." }
+Write-Host "key file sshd uses for $env:USERNAME: $keys"
 
 Step "4. Python"
 function Find-Python { $c = Get-Command py -ErrorAction SilentlyContinue; if (-not $c) { $c = Get-Command python -ErrorAction SilentlyContinue }; $c }

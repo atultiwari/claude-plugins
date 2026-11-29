@@ -11,7 +11,7 @@ loop, a fidelity policy for the original's mistakes, a CLI and MCP interface for
 
 | Skill | Use it to |
 |---|---|
-| `rea-study` | Start a study: a whole app, a few features, or one feature into an existing project. Also adopts a project that was started without the kit. |
+| `rea-study` | Start a study: a whole app, a few features, one feature into an existing project, or a capability study (learn how the original does one thing, then build your own product around it). The rebuild can target another OS or be cross-platform. Also adopts a project that was started without the kit. |
 | `rea-verify` | Capture the original's behaviour on test cases and compare the rebuild with it. Depth chosen per project: full, staged, sampled, later or none. |
 | `rea-interfaces` | Give the rebuild a command-line interface and an MCP server from the first features, so agents and tests can call it directly. |
 | `rea-machines` | Add or release worker machines (Windows, macOS, Linux, VMs) driven from a coordinator (a Mac, a Linux box or a VPS), over the same network, Tailscale or a reverse SSH tunnel; health checks and progress reports. |
@@ -36,3 +36,7 @@ Only for software you may study: your own, with the owner's consent, under a lic
 interoperability where the law allows. The kit never copies the original's code, never bypasses DRM or licence
 checks, never types or stores passwords, and never writes to live systems unless you name a test backend.
 Worker scripts are run by the machine's owner, ask before each install step, and can be removed with one script.
+
+## Install
+
+See [INSTALL.md](../../INSTALL.md) at the repository root (macOS, Windows, VPS; terminal and desktop app).

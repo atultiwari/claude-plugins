@@ -13,12 +13,21 @@ Ask in this order, skipping what the user already said. Say why a question matte
    study, to compare. Also note the domain; for health care, Round 8 applies.
 
 ## Round 2: goal and scope
-5. Goal: rebuild a working version | document how it works (no rebuild) | port to another platform | audit it
-   (accuracy, privacy, security; no rebuild).
+5. Goal: rebuild a working version | **learn how it does one thing and build my own product around it**
+   (a "capability study": e.g. study how a GUI speech-to-text app transcribes, then build your own CLI tool with
+   batch processing and other ideas of your own; only the studied capability comes from the original) |
+   document how it works (no rebuild) | port to another platform | audit it (accuracy, privacy, security; no
+   rebuild).
+   For a capability study, also ask as free text: the capability to study, and a short description of the user's
+   own product (its form, e.g. CLI, library, service, app; and the features that are the user's own idea).
 6. Scope: the whole app | selected features (pick them after the feature census in Stage 2) | one or a few
    features added to an existing project (ask for its path; this is "into-existing" mode).
-7. Stack for the rebuild: same framework family as the original (decided after reconnaissance) | a stack the
-   user names | the existing project's stack (into-existing).
+7. Target platform of the rebuild: same as the original | another OS (e.g. a Windows original rebuilt for
+   macOS, or the reverse) | cross-platform (several OSes from one code base) | not an app (CLI, library or
+   service) — and which OSes. When it differs from the original's, the study maps every platform-specific
+   behaviour (see "Porting" in placeholders.md).
+7b. Stack for the rebuild: same framework family as the original (decided after reconnaissance) | a stack the
+   user names | one suited to the target platforms | the existing project's stack (into-existing).
 8. Where the rebuild may go: local only | private repository | deploy (where) — and whether anything may be
    published publicly (default: no).
 

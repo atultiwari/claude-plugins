@@ -48,6 +48,7 @@ else
   rmv() { rsh "mv -f '$B/$1' '$B/$2'"; }
   rmkdirs() { rsh "mkdir -p '$B'/in '$B'/out '$B'/actions '$B'/files '$B'/logs"; }
   rdest() { echo "$HOST:$B/$1"; }
+  remote_abs() { [[ "$B" == /* ]] && echo "$B" || echo "$(rsh 'printf %s "$HOME"')/$B"; }   # jobs run in actions/
 fi
 
 new_id() { echo "$(date +%Y%m%d-%H%M%S)-$$-$RANDOM"; }
@@ -119,7 +120,7 @@ cmd_run() {
     if [[ "$a" == @* ]]; then
       local f="${a#@}"; [[ -f "$f" ]] || die "no file $f"
       put "$f" "$(rdest "files/$(basename "$f")")"
-      if [[ "$OS" == windows ]]; then args+=("$B\\files\\$(basename "$f")"); else args+=("$B/files/$(basename "$f")"); fi
+      if [[ "$OS" == windows ]]; then args+=("$B\\files\\$(basename "$f")"); else args+=("$(remote_abs)/files/$(basename "$f")"); fi
     else args+=("$a"); fi
   done
   local id; id="$(new_id)"

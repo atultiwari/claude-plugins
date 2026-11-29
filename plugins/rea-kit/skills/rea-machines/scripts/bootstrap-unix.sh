@@ -28,10 +28,10 @@ step() { printf '\n== %s\n' "$1"; }
 
 step "1. SSH server"
 if [[ "$OS" == Darwin ]]; then
-  if ! sudo -n true 2>/dev/null; then echo "(sudo will ask for your password, in your own terminal)"; fi
-  if [[ "$(sudo systemsetup -getremotelogin 2>/dev/null)" != *On* ]]; then
-    if ask "Turn on Remote Login (SSH) for this Mac?"; then sudo systemsetup -setremotelogin on; else exit 1; fi
-  fi
+  if nc -z -G 2 localhost 22 2>/dev/null; then echo "Remote Login (SSH) is already on."
+  elif ask "Turn on Remote Login (SSH) for this Mac? (sudo asks for your password in your own terminal)"; then
+    sudo systemsetup -setremotelogin on
+  else exit 1; fi
 else
   if ! systemctl is-active --quiet ssh && ! systemctl is-active --quiet sshd; then
     if ask "Install/enable the OpenSSH server (needs sudo)?"; then
@@ -43,8 +43,12 @@ fi
 
 step "2. The coordinator's key"
 mkdir -p "$HOME/.ssh"; chmod 700 "$HOME/.ssh"; touch "$HOME/.ssh/authorized_keys"; chmod 600 "$HOME/.ssh/authorized_keys"
-if ! grep -qF "$KEY" "$HOME/.ssh/authorized_keys"; then
-  if ask "Allow the coordinator's key to sign in as $USER?"; then echo "$KEY" >> "$HOME/.ssh/authorized_keys"; else exit 1; fi
+KEY_BODY="$(echo "$KEY" | awk '{print $2}')"     # compare the key itself, not its comment
+if grep -qF "$KEY_BODY" "$HOME/.ssh/authorized_keys"; then echo "The coordinator's key is already allowed."
+else
+  if ask "Allow the coordinator's key to sign in as $USER?"; then
+    cp "$HOME/.ssh/authorized_keys" "$HOME/.ssh/authorized_keys.rea-backup"; echo "$KEY" >> "$HOME/.ssh/authorized_keys"
+  else exit 1; fi
 fi
 
 step "3. Python"
@@ -88,8 +92,10 @@ fi
 
 if [[ "$MODE" == tailscale ]]; then
   step "5. Tailscale"
-  command -v tailscale >/dev/null || echo "Install Tailscale from https://tailscale.com/download, sign in with the coordinator's account."
-  command -v tailscale >/dev/null && tailscale ip -4 || true
+  TS="$(command -v tailscale || true)"
+  [[ -z "$TS" && -x /Applications/Tailscale.app/Contents/MacOS/Tailscale ]] && TS=/Applications/Tailscale.app/Contents/MacOS/Tailscale
+  if [[ -n "$TS" ]]; then echo "Tailscale address of this machine: $("$TS" ip -4 2>/dev/null | head -1)"
+  else echo "Install Tailscale from https://tailscale.com/download and sign in with the coordinator's account."; fi
 fi
 
 if [[ "$MODE" == tunnel ]]; then

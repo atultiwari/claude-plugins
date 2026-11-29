@@ -1,6 +1,6 @@
 ---
 name: rea-study
-description: Set up a reverse-engineering study of an app with REA, as a new project folder with rules, stages and status files. Use when someone wants to study, clone, document, port or audit an app (web, Android, iOS, Windows, macOS, Electron, game), rebuild only some of its features, bring one feature into an existing project, or adopt a study that was started without this kit.
+description: Set up a reverse-engineering study of an app with REA, as a new project folder with rules, stages and status files. Use when someone wants to study, clone, document, port or audit an app (web, Android, iOS, Windows, macOS, Electron, game), rebuild only some of its features, bring one feature into an existing project, learn how it does one thing to build their own different product around it, rebuild it for another OS or cross-platform, or adopt a study that was started without this kit.
 ---
 
 # rea-study: set up a study
@@ -17,10 +17,15 @@ Files in this skill's folder (paths relative to this SKILL.md):
 
 ## 1. Pick the mode
 
-Read the user's message and choose one, asking only if it is unclear:
+Read the user's message and choose one, asking only if it is unclear. Separately, the rebuild's target
+platform may differ from the original's (a Windows app rebuilt for macOS, or cross-platform); the questions cover it.
+
 - **new**: a new project folder for a study of the target (whole app or selected features).
 - **into-existing**: study one or a few features of the target and add them to a project the user already has.
   The study files go in a `rea/` folder inside that project, and the work happens on a new branch.
+- **capability**: the user wants to learn how the target does one thing (for example how a GUI app transcribes
+  speech) and build their own, different product around it (for example a CLI with batch processing). Only that
+  capability is studied and verified; the rest is the user's design. Use the new or into-existing layout.
 - **adopt**: a study already exists without this kit (its own notes, captures, code). Read what is there, map it
   onto the kit's layout (status, answers, differences register, machines), and write only the missing files.
   Never move or rewrite the user's existing files without asking.
