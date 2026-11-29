@@ -40,3 +40,7 @@ Worker scripts are run by the machine's owner, ask before each install step, and
 ## Install
 
 See [INSTALL.md](../../INSTALL.md) at the repository root (macOS, Windows, VPS; terminal and desktop app).
+
+## Starter prompts
+
+See [PROMPTS.md](../../PROMPTS.md) at the repository root.

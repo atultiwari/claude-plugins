@@ -6,6 +6,10 @@ A small Claude Code plugin marketplace.
 |---|---|
 | [rea-kit](plugins/rea-kit/README.md) | Study an app with REA (reverse engineering), rebuild some or all of it, verify the rebuild against the original, fix the original's proven errors, and run the work across several machines. |
 
+## Starter prompts
+
+Ready-to-paste prompts for starting and steering work: [PROMPTS.md](PROMPTS.md).
+
 ## Install
 
 Full guide for macOS, Windows, a VPS, the terminal and the Claude desktop app: [INSTALL.md](INSTALL.md).
