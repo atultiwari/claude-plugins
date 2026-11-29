@@ -6,6 +6,7 @@ One file per worker in the project (not secret: no passwords or private keys in 
 HOST=win-worker              # SSH config alias or user@host
 OS=windows                   # windows | unix
 PORT=22                      # 22022 etc. for a reverse tunnel reached on the VPS's loopback
+KEY=~/.ssh/rea_coordinator   # optional; the coordinator's private key for this worker
 BRIDGE=C:\\rea-bridge         # optional; default C:\rea-bridge (Windows) or ~/rea-bridge
 PROGRESS_DIR=cleanroom/fixtures/settings   # optional; newest file = progress, for stall alerts
 STALL_MINUTES=30             # optional

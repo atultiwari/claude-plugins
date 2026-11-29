@@ -36,6 +36,9 @@ loopback back to its own SSH server. The VPS then reaches the worker at `127.0.0
 - More fragile than Tailscale across sleep and network changes; the watch loop notices and the tunnel
   reconnects within ~30 s once the worker is back.
 
+## Tested
+The reverse tunnel was tested from an Ubuntu VPS (OpenSSH 9.6) to a Windows 11 PC and two Macs at once (ports 22031-22033): install, start, status, jobs with uploaded files, screenshots, and automatic reconnection about 15 s after the tunnel was cut.
+
 ## Both
 Set up Tailscale and the tunnel (two `.env` files, e.g. `win-ts` and `win-tun`, for the same worker). If one
 path fails, `rea-remote.sh win-tun ping` tells whether the other works.

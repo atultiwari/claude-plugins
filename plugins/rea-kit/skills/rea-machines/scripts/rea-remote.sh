@@ -13,7 +13,8 @@
 #
 # Machines are described in .rea/machines/<machine>.env in the project (see references/machines-env.md):
 #   HOST=<ssh alias or user@host>  OS=windows|unix  [PORT=22] [BRIDGE=C:\rea-bridge | rea-bridge]
-#   [PROGRESS_DIR=<local folder whose newest file shows progress>] [ALERT_CMD=<command run with a message>]
+#   [KEY=<private key file>] [PROGRESS_DIR=<local folder whose newest file shows progress>]
+#   [ALERT_CMD=<command run with a message>]
 # Every SSH call has keepalives and a hard timeout, so a dropped link fails fast instead of hanging.
 set -euo pipefail
 
@@ -28,8 +29,11 @@ source "$ENV_FILE"
 PORT="${PORT:-22}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 SHOTS="${REA_SHOTS:-cleanroom/shots}"
-SSH_OPTS=(-p "$PORT" -o BatchMode=yes -o ConnectTimeout=8 -o ServerAliveInterval=5 -o ServerAliveCountMax=3)
-SCP_OPTS=(-P "$PORT" -o BatchMode=yes -o ConnectTimeout=8 -o ServerAliveInterval=5 -o ServerAliveCountMax=3)
+COMMON_OPTS=(-o BatchMode=yes -o ConnectTimeout=8 -o ServerAliveInterval=5 -o ServerAliveCountMax=3
+             -o StrictHostKeyChecking=accept-new)
+[[ -n "${KEY:-}" ]] && COMMON_OPTS+=(-i "${KEY/#\~/$HOME}" -o IdentitiesOnly=yes)
+SSH_OPTS=(-p "$PORT" "${COMMON_OPTS[@]}")
+SCP_OPTS=(-P "$PORT" "${COMMON_OPTS[@]}")
 TIMEOUT_BIN="$(command -v timeout || command -v gtimeout || true)"
 limit() { local s="$1"; shift; if [[ -n "$TIMEOUT_BIN" ]]; then "$TIMEOUT_BIN" "$s" "$@"; else "$@"; fi; }
 rsh() { limit 90 ssh "${SSH_OPTS[@]}" "$HOST" "$@"; }
