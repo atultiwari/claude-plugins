@@ -1,0 +1,32 @@
+# Claude Code plugins
+
+A small Claude Code plugin marketplace.
+
+| Plugin | What it does |
+|---|---|
+| [rea-kit](plugins/rea-kit/README.md) | Study an app with REA (reverse engineering), rebuild some or all of it, verify the rebuild against the original, fix the original's proven errors, and run the work across several machines. |
+
+## Install
+
+In Claude Code:
+
+```
+/plugin marketplace add atultiwari/claude-plugins
+/plugin install rea-kit@atultiwari
+```
+
+Or from a terminal:
+
+```bash
+claude plugin marketplace add atultiwari/claude-plugins
+```
+
+```bash
+claude plugin install rea-kit@atultiwari
+```
+
+Update later with `claude plugin marketplace update atultiwari` and `claude plugin update rea-kit@atultiwari`.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).

@@ -1,0 +1,18 @@
+{
+  "name": "atultiwari",
+  "owner": { "name": "atultiwari" },
+  "metadata": {
+    "description": "Claude Code plugins by atultiwari.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "rea-kit",
+      "source": "./plugins/rea-kit",
+      "description": "Study an app with REA (reverse engineering), rebuild some or all of it, verify the rebuild against the original, fix the original's proven errors, and coordinate the work across several machines (Mac, Windows, Linux, VMs, a VPS).",
+      "version": "0.1.0",
+      "category": "development",
+      "keywords": ["reverse-engineering", "rea", "clean-room", "rebuild", "verification", "multi-machine"]
+    }
+  ]
+}

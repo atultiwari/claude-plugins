@@ -1,0 +1,35 @@
+# Start here
+
+## 1. Open a new Claude Code session in this folder
+
+Working folder: `{{PROJECT_PATH}}`, so Claude reads this folder's CLAUDE.md. Make sure the REA tools are
+connected{{ENV_READY_NOTE}}.
+
+## 2. Paste this as the first message
+
+```
+This is a new project, a {{GOAL_SHORT}} of {{TARGET_NAME}}, studied with REA. {{CONSENT_LINE}}
+{{SOURCE_LINE}}
+
+Read CLAUDE.md and docs/STATUS.md first and follow them exactly: the evidence and safety rules, the fidelity
+policy, stages with checkpoints, docs/STATUS.md kept current.
+
+Start Stage 1 (reconnaissance). Stop at its checkpoint and report.
+```
+
+## 3. After each checkpoint
+
+Claude stops and says what it found and what it suggests next. Answer in your own words: "go on", "do <feature>
+first", "you missed <screen>", or the answer to its question. "Go on" means the next step in docs/STATUS.md.
+
+## 4. Coming back later, or on another machine
+
+Clone or pull the repository, start a session in this folder and say:
+
+```
+Continue this project. Read CLAUDE.md and docs/STATUS.md and carry on from the next step.
+```
+
+## 5. At the end
+
+docs/REPORT.md lists what was found, built and verified, and what could not be done. {{END_NOTE}}

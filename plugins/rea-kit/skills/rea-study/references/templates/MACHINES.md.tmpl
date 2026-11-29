@@ -1,0 +1,13 @@
+# Machines
+
+The coordinator holds the git repository and makes decisions; workers only run the original and capture. All
+state is in git, so another machine can take over as coordinator by cloning the repository.
+
+| Name | Role | OS | Reached via | Runs | Notes |
+|---|---|---|---|---|---|
+{{MACHINES_ROWS}}
+
+Rules:
+- Each capture records its machine. One capture run per worker at a time.
+- Add or release a worker with the `rea-machines` skill; its scripts are run by the machine's owner.
+- Health: heartbeat, stalled-progress alarm, free-disk check before each case (pause below 5 GB).
