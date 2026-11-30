@@ -23,7 +23,7 @@ features", "what could we add beyond the original?") and Claude picks the skill.
 ## How a study runs
 
 1. `rea-study` asks short questions in rounds (target, right to study, goal and scope, fidelity policy,
-   verification depth, interfaces, machines, safety, naming) and creates a project folder with `CLAUDE.md`
+   verification depth, interfaces, machines, safety, naming, where tests run: locally by default, no GitHub CI) and creates a project folder with `CLAUDE.md`
    (rules and stages), `docs/STATUS.md` (where things stand) and `docs/ANSWERS.md` (scope and consent).
 2. You open a session in that folder and paste the first prompt from `START_HERE.md`.
 3. Work goes in stages with checkpoints. After each one Claude updates `docs/STATUS.md` and stops; you answer in

@@ -76,6 +76,9 @@ part and the one that makes a rebuild trustworthy.
 21. Git is on by default; ask only if the user suggests otherwise.
 22. GitHub: none | private (recommended) | public (warn: it shows the study of someone else's app; needs the
     owner's OK). Repository name and account if several.
+22b. Where tests and builds run: **locally only** (recommended: on this machine and the user's own machines; a
+    `scripts/check.sh` and a git pre-push hook run it; no GitHub Actions or other hosted CI, so no CI minutes are
+    used) | GitHub Actions allowed | both (local checks always, hosted CI too).
 
 ## Round 8: health care only
 23. Kind: audit | rescue or modernise legacy software | interoperability (device or file format) | method

@@ -113,8 +113,9 @@ and what would need the source or a write to complete. {{ROADMAP_RULE}}
 
 ## Engineering rules
 
-- Small, focused files; tests for every feature; a check script (lint, types, unit and comparison tests) that must
-  pass before any commit. {{BRANCH_RULE}}
+- Small, focused files; tests for every feature; a check script, `scripts/check.sh` (lint, types, unit and
+  comparison tests), that must pass before any commit. {{BRANCH_RULE}}
+- Where tests run: {{TESTING_RULE}}
 - Commit messages `<type>: <description>` (feat, fix, refactor, docs, test, chore), ending with the attribution
   line the session asks for. Never commit secrets.
 - Long runs report briefly: case starts, problems and the end, not every step.

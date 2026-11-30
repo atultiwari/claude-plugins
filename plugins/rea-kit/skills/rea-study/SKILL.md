@@ -64,7 +64,12 @@ before that.
    *.app/`), large raw captures unless the user wants them tracked, `.env*`, dependency and build folders, and
    for health care any patient data. First commit: `chore: project set up with rea-kit`, ending with the
    attribution line the session asks for. When the rebuild uses a pending/main scheme, also create `pending`.
-6. GitHub only if the user chose it (that answer is the go-ahead for that one repository): check
+6. Local checks (every project): `scripts/check.sh` that runs the project's lint, type checks and tests (a stub
+   that prints "no checks yet" and exits 0 until the stack is chosen, then filled in Stage 1), and a git pre-push
+   hook in `.githooks/pre-push` that runs it, enabled with `git config core.hooksPath .githooks`. When tests run
+   locally only (Q22b), never create `.github/workflows/` or any other hosted-CI configuration, and say so in the
+   summary.
+7. GitHub only if the user chose it (that answer is the go-ahead for that one repository): check
    `gh auth status`; if gh is missing or signed out, give the user the command and skip. Otherwise
    `gh repo create <owner>/<name> --private|--public --source . --remote origin --push`. Never change an existing
    repository's visibility; if the name is taken, ask. Recommend private: a public repository shows the study of

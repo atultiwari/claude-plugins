@@ -149,6 +149,13 @@ Write the roadmap: what could we add or modernise beyond the original, including
 Write the final report: what was found, built and verified, and what couldn't be done.
 ```
 
+### Tests
+
+Studies ask where tests run; "locally only" is the default answer. To say it up front:
+```
+Tests run locally only: never on GitHub (no GitHub Actions, no workflow files). Use scripts/check.sh and a pre-push hook.
+```
+
 ## Tips
 
 - One chat per project folder; a new chat resumes from `docs/STATUS.md`.

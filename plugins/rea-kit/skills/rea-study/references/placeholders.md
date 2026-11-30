@@ -41,6 +41,8 @@ expected. After filling, search the written files for `{{`; none may remain.
 | DOMAIN_MODULE | Q4 | Text of domains/medical.md with its MED_* filled, for health care; otherwise remove the line |
 | MED_KIND, MED_DATA_RULE, MED_ETHICS_RULE, MED_INTENDED_USE, MED_DISCLOSURE_RULE, MED_PUBLICATION | Q23-Q27 | See domains/medical.md |
 | DOMAIN_STATUS | Q23-Q27 | Health care: "- Ethics: …; data: …; publication plan in docs/PUBLICATION.md." Otherwise remove the line |
+| TESTING_RULE | Q22b | Locally only: "Under no circumstances run tests or builds on GitHub: no GitHub Actions or other hosted CI, and never add `.github/workflows` files. All tests, checks and builds run locally on the project's machines through `scripts/check.sh`; a git pre-push hook runs it, so nothing untested is pushed. GitHub only stores the code." GitHub Actions allowed: "Hosted CI may run the same `scripts/check.sh`; still run it locally before every push." Both: "Run `scripts/check.sh` locally before every push (pre-push hook); hosted CI runs it too." |
+| TESTING_SHORT | Q22b | "locally only (no GitHub CI)" / "GitHub Actions allowed" / "locally and on GitHub Actions" |
 | ANSWERS_LIST | all | Each question and the answer, one line each |
 | DATE | today | YYYY-MM-DD |
 | END_NOTE | Q4 | e.g. "That is the moment to compare with the source yourself." or empty |
