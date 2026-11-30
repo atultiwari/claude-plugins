@@ -29,7 +29,10 @@ ENV_FILE="${REA_MACHINES_DIR:-.rea/machines}/$MACHINE.env"
 # shellcheck disable=SC1090
 source "$ENV_FILE"
 if [[ -n "${TS_NAME:-}" ]]; then   # Tailscale: resolve the name with tailscale itself (works without MagicDNS)
-  TS_BIN="$(command -v tailscale || echo /Applications/Tailscale.app/Contents/MacOS/Tailscale)"
+  TS_BIN="$(command -v tailscale || true)"
+  for c in /opt/homebrew/bin/tailscale /usr/local/bin/tailscale /Applications/Tailscale.app/Contents/MacOS/Tailscale; do
+    [[ -z "$TS_BIN" && -x "$c" ]] && TS_BIN="$c"
+  done
   TS_IP="$("$TS_BIN" ip -4 "$TS_NAME" 2>/dev/null | head -1 || true)"
   [[ -n "$TS_IP" ]] || die "Tailscale cannot find '$TS_NAME' (is Tailscale up here and on the worker?)"
   HOST="${SSH_USER:+$SSH_USER@}$TS_IP"

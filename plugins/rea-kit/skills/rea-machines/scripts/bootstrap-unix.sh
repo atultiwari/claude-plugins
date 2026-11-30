@@ -93,7 +93,9 @@ fi
 if [[ "$MODE" == tailscale ]]; then
   step "5. Tailscale"
   TS="$(command -v tailscale || true)"
-  [[ -z "$TS" && -x /Applications/Tailscale.app/Contents/MacOS/Tailscale ]] && TS=/Applications/Tailscale.app/Contents/MacOS/Tailscale
+  for c in /opt/homebrew/bin/tailscale /usr/local/bin/tailscale /Applications/Tailscale.app/Contents/MacOS/Tailscale; do
+    [[ -z "$TS" && -x "$c" ]] && TS="$c"
+  done
   if [[ -n "$TS" ]]; then echo "Tailscale address of this machine: $("$TS" ip -4 2>/dev/null | head -1)"
   else echo "Install Tailscale from https://tailscale.com/download and sign in with the coordinator's account."; fi
 fi

@@ -46,6 +46,8 @@ loopback back to its own SSH server. The VPS then reaches the worker at `127.0.0
   reconnects within ~30 s once the worker is back.
 
 ## Tested
+Tailscale: a VPS coordinator (on the tailnet with `--accept-dns=false`) reached a Windows 11 PC and two Macs by
+Tailscale name (`TS_NAME`): bootstrap, ping, install, start, status and jobs.
 The reverse tunnel was tested from an Ubuntu VPS (OpenSSH 9.6) to a Windows 11 PC and two Macs at once (ports 22031-22033): install, start, status, jobs with uploaded files, screenshots, and automatic reconnection about 15 s after the tunnel was cut.
 
 ## Both
