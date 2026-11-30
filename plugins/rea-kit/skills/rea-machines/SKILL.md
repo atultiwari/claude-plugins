@@ -6,7 +6,7 @@ description: Spread a study over several machines - a coordinator (laptop, Linux
 # rea-machines: coordinator and workers
 
 Scripts in this skill's `scripts/` folder:
-- `rea-remote.sh` (coordinator, macOS/Linux): ping, install, start, status, run, shot, log, watch.
+- `rea-remote.sh` (coordinator, macOS/Linux): ping, install, start, status, run, shot, log, fetch, watch.
 - `worker.py` (worker): runs jobs in the worker's desktop session; heartbeat; only runs scripts in its
   `actions/` folder.
 - `bootstrap-windows.ps1`, `bootstrap-unix.sh`: run **by the worker's owner** on the worker; ask before each
@@ -58,6 +58,20 @@ differently in a VM. Ask the user what machines they have; never assume.
   complete, checks disk and settings before each case, and copies results back after each case.
 - Start `rea-remote.sh <name> watch 5` in the background for a long run (references/health.md). It prints only
   changes and problems, and runs ALERT_CMD (for example a notification command) when something needs a person.
+
+## Getting the original's files onto the coordinator
+
+Static analysis (REA, Ghidra) needs the original's files on the machine that analyses them; it reads them and
+never runs them, so a Linux VPS can analyse a Windows program.
+1. Try the installer first: most installers (Inno Setup, NSIS, MSI, self-extracting 7-Zip) unpack without running
+   them, with REA's artifact tools or `innoextract`, `7z`, `msiextract`.
+2. If that falls short (web installers that download the program, custom or encrypted installers, files created on
+   first run, settings written during use), copy the installed program from the worker:
+   `rea-remote.sh <name> fetch "C:\Program Files\App"` (or `"/Applications/App.app"`), optionally followed by a
+   destination folder (default `analysis/original/<machine>/`). It streams a tar over SSH (Windows 10+ has tar),
+   keeps spaces and folder structure, and writes `<name>.fetch.json` (machine, source, time, files, bytes).
+   Keep fetched binaries out of git (the project's .gitignore excludes them).
+3. Behaviour still comes from running the original on the worker (captures); analysis alone does not show outputs.
 
 ## Starting on a VPS
 

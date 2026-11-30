@@ -9,6 +9,8 @@
 #                                                An argument "@<local file>" is uploaded to files/ first.
 #   rea-remote.sh <machine> shot <name>          desktop screenshot -> $REA_SHOTS/<machine>/<name>.png
 #   rea-remote.sh <machine> log [n]              last n lines of the worker log
+#   rea-remote.sh <machine> fetch <path> [dest]  copy a file or folder from the worker (e.g. "C:\Program Files\App")
+#                                                into dest (default analysis/original/<machine>), with a manifest
 #   rea-remote.sh <machine> watch [minutes]      health loop: heartbeat, disk, progress; restarts a dead worker
 #
 # Machines are described in .rea/machines/<machine>.env in the project (see references/machines-env.md):
@@ -19,7 +21,7 @@
 set -euo pipefail
 
 die() { echo "rea-remote: $*" >&2; exit 1; }
-[[ $# -ge 2 ]] || die "usage: rea-remote.sh <machine> ping|install|start|status|run|shot|log|watch"
+[[ $# -ge 2 ]] || die "usage: rea-remote.sh <machine> ping|install|start|status|run|shot|log|fetch|watch"
 MACHINE="$1"; CMD="$2"; shift 2
 ENV_FILE="${REA_MACHINES_DIR:-.rea/machines}/$MACHINE.env"
 [[ -f "$ENV_FILE" ]] || die "no $ENV_FILE (describe the machine first; see the rea-machines skill)"
@@ -146,6 +148,37 @@ cmd_shot() {
   echo "$SHOTS/$MACHINE/$1.png"
 }
 
+cmd_fetch() {  # stream a tar of the remote path over SSH; works for files and folders, spaces included
+  [[ $# -ge 1 ]] || die "fetch <remote path> [local dest]"
+  local src="$1" dest="${2:-analysis/original/$MACHINE}" parent name
+  src="${src%[\\/]}"                                           # drop a trailing slash
+  if [[ "$OS" == windows ]]; then
+    src="${src//\//\\}"; parent="${src%\\*}"; name="${src##*\\}"
+    [[ "$parent" == *: ]] && parent="$parent\\"                 # C:\App -> parent C:\
+    rsh "if not exist \"$src\" exit 3" || die "no such path on $MACHINE: $src"
+  else
+    parent="$(dirname "$src")"; name="$(basename "$src")"
+    rsh "test -e \"$src\"" || die "no such path on $MACHINE: $src"
+  fi
+  mkdir -p "$dest"
+  local t0; t0=$(date +%s)
+  # Windows 10+ ships tar.exe (bsdtar), so the same stream works on every worker OS.
+  if ! limit "${REA_FETCH_TIMEOUT:-3600}" ssh "${SSH_OPTS[@]}" "$HOST" "tar -cf - -C \"$parent\" \"$name\"" \
+       | tar -xf - -C "$dest"; then
+    die "fetch failed (connection, permissions or a locked file); partial copy in $dest/$name"
+  fi
+  local files bytes
+  files=$(find "$dest/$name" -type f | wc -l | tr -d ' ')
+  bytes=$(du -sk "$dest/$name" | awk '{print $1*1024}')
+  python3 - "$dest/$name.fetch.json" "$MACHINE" "$src" "$files" "$bytes" "$(( $(date +%s) - t0 ))" <<'PY'
+import json, sys, datetime
+out, machine, src, files, size, secs = sys.argv[1:]
+json.dump({"machine": machine, "source": src, "fetched": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+           "files": int(files), "bytes": int(size), "seconds": int(secs)}, open(out, "w"), indent=1)
+PY
+  echo "fetched $src -> $dest/$name ($files files, $(( bytes / 1048576 )) MB); manifest $dest/$name.fetch.json"
+}
+
 cmd_log() { rcat logs/worker.log | tail -n "${1:-40}"; }
 
 alert() {
@@ -190,6 +223,7 @@ case "$CMD" in
   run) cmd_run "$@" ;;
   shot) cmd_shot "$@" ;;
   log) cmd_log "$@" ;;
+  fetch) cmd_fetch "$@" ;;
   watch) cmd_watch "$@" ;;
   *) die "unknown command $CMD" ;;
 esac

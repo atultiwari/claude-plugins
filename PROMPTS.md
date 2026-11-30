@@ -128,6 +128,9 @@ Give me the exact command to run on it.
 Check all workers: are they alive, how much disk is free, is a run stalled?
 ```
 ```
+Copy the installed program from the Windows worker (C:\Program Files\<App>) to the coordinator for analysis.
+```
+```
 Release the Windows laptop: we don't need it for this study any more.
 ```
 
