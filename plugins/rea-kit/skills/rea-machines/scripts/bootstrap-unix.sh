@@ -2,12 +2,12 @@
 # rea-kit: make this Mac or Linux machine a worker that a coordinator can drive over SSH.
 # Run it yourself in a terminal (it uses sudo only where it says so). It asks before every change.
 #
-#   bash bootstrap-unix.sh --key "ssh-ed25519 AAAA... coordinator" [--mode lan|tailscale|tunnel]
+#   bash bootstrap-unix.sh --key "ssh-ed25519 AAAA... coordinator" [--mode tailscale|tunnel|lan]  (default tailscale)
 #        [--vps-host vps.example.com] [--vps-user rea] [--tunnel-port 22022] [--at-login]
 #
 # Undo with release-unix.sh.
 set -euo pipefail
-KEY=""; MODE=lan; VPS_HOST=""; VPS_USER=rea; TPORT=22022; AT_LOGIN=0
+KEY=""; MODE=tailscale; VPS_HOST=""; VPS_USER=rea; TPORT=22022; AT_LOGIN=0
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --key) KEY="$2"; shift 2 ;;

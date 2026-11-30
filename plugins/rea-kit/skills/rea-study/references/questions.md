@@ -63,8 +63,9 @@ part and the one that makes a rebuild trustworthy.
 15. Where the original runs for observation: a browser | this computer | a VM | an emulator or device | another
     computer. Names of VMs, emulators or devices, and any that must never be touched.
 16. Machines: this computer only | this computer plus workers (other laptops, VMs) | a remote coordinator (a
-    VPS or server) with workers. For workers: their OS and how they will be reached — same network | Tailscale
-    | reverse SSH tunnel (both can be set up; `rea-machines` does it).
+    VPS or server) with workers. For workers: their OS and how they will be reached — Tailscale (recommended:
+    any network, direct, no machine in between) | reverse SSH tunnel (where Tailscale cannot run) | same network
+    (quick tests). `rea-machines` sets them up.
 17. Accounts: none | a test account the user signs in to themselves | not sure yet. Never ask for a password.
 18. Writes on the original (forms, purchases, messages, uploads): never | only to a test backend the user names
     | ask each time. Default: never.

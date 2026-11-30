@@ -3,17 +3,17 @@ rea-kit: make this Windows PC a worker that a coordinator (another computer or a
 Run it yourself, in PowerShell "Run as administrator". It asks before every change.
 
   powershell -ExecutionPolicy Bypass -File bootstrap-windows.ps1 -CoordinatorKey "ssh-ed25519 AAAA... coordinator"
-      [-Mode Lan|Tailscale|Tunnel] [-VpsHost vps.example.com] [-VpsUser rea] [-TunnelPort 22022] [-AtSignIn]
+      [-Mode Tailscale|Tunnel|Lan] [-VpsHost vps.example.com] [-VpsUser rea] [-TunnelPort 22022] [-AtSignIn]
 
-Lan:       the coordinator is on the same network (or a VPN you already have).
-Tailscale: both machines join your Tailscale network; works behind home routers.
+Tailscale: (default) both machines join your Tailscale network; works on any network, behind home routers.
+Lan:       the coordinator is on the same network (quick tests).
 Tunnel:    this PC keeps an outgoing SSH tunnel to the VPS; the VPS reaches this PC on 127.0.0.1:<TunnelPort>.
 Both Tailscale and Tunnel can be set up; run the script twice with each mode.
 Undo everything with release-windows.ps1.
 #>
 param(
   [Parameter(Mandatory = $true)][string]$CoordinatorKey,
-  [ValidateSet("Lan", "Tailscale", "Tunnel")][string]$Mode = "Lan",
+  [ValidateSet("Lan", "Tailscale", "Tunnel")][string]$Mode = "Tailscale",
   [string]$VpsHost = "",
   [string]$VpsUser = "rea",
   [int]$TunnelPort = 22022,
@@ -42,7 +42,13 @@ Start-Service sshd
 Write-Host "sshd: $((Get-Service sshd).Status), starts automatically"
 
 Step "2. Firewall"
-if ($Mode -ne "Tunnel") {
+if ($Mode -eq "Tailscale") {
+  $rule = Get-NetFirewallRule -Name "rea-ssh-ts" -ErrorAction SilentlyContinue
+  if (-not $rule -and (Ask "Allow SSH (port 22) in from Tailscale addresses (100.64.0.0/10) only?")) {
+    New-NetFirewallRule -Name "rea-ssh-ts" -DisplayName "rea-kit SSH (Tailscale)" -Direction Inbound -Protocol TCP `
+      -LocalPort 22 -RemoteAddress 100.64.0.0/10 -Action Allow -Profile Any | Out-Null
+  }
+} elseif ($Mode -eq "Lan") {
   $rule = Get-NetFirewallRule -Name "rea-ssh-in" -ErrorAction SilentlyContinue
   if (-not $rule -and (Ask "Allow SSH (port 22) in, on Private networks only?")) {
     New-NetFirewallRule -Name "rea-ssh-in" -DisplayName "rea-kit SSH (Private)" -Direction Inbound -Protocol TCP `
@@ -106,7 +112,9 @@ if ($Mode -eq "Tailscale") {
   if (-not $ts -and (Ask "Install Tailscale with winget (Tailscale.Tailscale)?")) {
     winget install -e --id Tailscale.Tailscale --accept-package-agreements --accept-source-agreements
   }
-  Write-Host "Sign in to Tailscale from its tray icon with the same account as the coordinator, then run: tailscale ip -4"
+  $tsx = "C:\Program Files\Tailscale\tailscale.exe"
+  if (Test-Path $tsx) { Write-Host "This PC on Tailscale: $(& $tsx ip -4 2>$null)  (name: $env:COMPUTERNAME, lower-case in tailscale status)" }
+  Write-Host "If not signed in yet: sign in from the Tailscale tray icon with the same account as the coordinator."
 }
 
 if ($Mode -eq "Tunnel") {

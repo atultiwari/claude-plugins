@@ -14,7 +14,8 @@
 #   rea-remote.sh <machine> watch [minutes]      health loop: heartbeat, disk, progress; restarts a dead worker
 #
 # Machines are described in .rea/machines/<machine>.env in the project (see references/machines-env.md):
-#   HOST=<ssh alias or user@host>  OS=windows|unix  [PORT=22] [BRIDGE=C:\rea-bridge | rea-bridge]
+#   HOST=<ssh alias or user@host> (or TS_NAME=<Tailscale machine name> SSH_USER=<user>)  OS=windows|unix
+#   [PORT=22] [BRIDGE=C:\rea-bridge | rea-bridge]
 #   [KEY=<private key file>] [PROGRESS_DIR=<local folder whose newest file shows progress>]
 #   [ALERT_CMD=<command run with a message>]
 # Every SSH call has keepalives and a hard timeout, so a dropped link fails fast instead of hanging.
@@ -27,7 +28,13 @@ ENV_FILE="${REA_MACHINES_DIR:-.rea/machines}/$MACHINE.env"
 [[ -f "$ENV_FILE" ]] || die "no $ENV_FILE (describe the machine first; see the rea-machines skill)"
 # shellcheck disable=SC1090
 source "$ENV_FILE"
-: "${HOST:?HOST missing in $ENV_FILE}" "${OS:?OS missing in $ENV_FILE}"
+if [[ -n "${TS_NAME:-}" ]]; then   # Tailscale: resolve the name with tailscale itself (works without MagicDNS)
+  TS_BIN="$(command -v tailscale || echo /Applications/Tailscale.app/Contents/MacOS/Tailscale)"
+  TS_IP="$("$TS_BIN" ip -4 "$TS_NAME" 2>/dev/null | head -1 || true)"
+  [[ -n "$TS_IP" ]] || die "Tailscale cannot find '$TS_NAME' (is Tailscale up here and on the worker?)"
+  HOST="${SSH_USER:+$SSH_USER@}$TS_IP"
+fi
+: "${HOST:?HOST (or TS_NAME) missing in $ENV_FILE}" "${OS:?OS missing in $ENV_FILE}"
 PORT="${PORT:-22}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 SHOTS="${REA_SHOTS:-cleanroom/shots}"

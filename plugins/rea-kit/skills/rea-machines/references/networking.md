@@ -1,11 +1,10 @@
 # Connecting a coordinator to workers
 
-## Same network
-The worker's SSH server (port 22) is reachable on the local network. Windows: the bootstrap opens port 22 for
-Private networks only, so the network must be marked Private. Use the worker's local address or name in the
-coordinator's SSH config. Simple, but only works while both are on that network.
+Default: **Tailscale**. It works on any network, connects directly (peer to peer) when both machines are on the
+same network, needs no machine in between and no open ports. Use the reverse tunnel when Tailscale is not
+possible on a machine, and the plain same-network setup only for quick tests.
 
-## Tailscale
+## Tailscale (default)
 A free private network (WireGuard) between your devices. Works behind home routers, on any network, without
 opening ports.
 1. The owner installs Tailscale on the worker and the coordinator (the bootstrap offers to on Windows) and signs
@@ -14,6 +13,16 @@ opening ports.
    config. On a VPS: `curl -fsSL https://tailscale.com/install.sh | sh` then `sudo tailscale up` (the owner runs
    these and signs in).
 3. Optional: Tailscale ACLs so only the coordinator may reach the workers' port 22.
+
+4. On a server whose DNS must stay untouched (for example one running Docker apps), start Tailscale with
+   `--accept-dns=false`. Machine names then do not resolve through the system's DNS; set `TS_NAME=<name>` in the
+   machine's `.env` and the coordinator asks Tailscale for the address (`tailscale ip -4 <name>`).
+5. On a server, turn off key expiry for its machine in the Tailscale admin console so it stays on the tailnet.
+
+## Same network (quick tests)
+The worker's SSH server (port 22) is reachable on the local network. Windows: the bootstrap opens port 22 for
+Private networks only, so the network must be marked Private. Use the worker's local address or name in the
+coordinator's SSH config. Simple, but only works while both are on that network.
 
 ## Reverse SSH tunnel
 No extra software. The worker keeps an outgoing SSH connection to the VPS and forwards a port on the VPS's

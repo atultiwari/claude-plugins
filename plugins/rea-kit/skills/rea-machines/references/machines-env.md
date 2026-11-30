@@ -2,6 +2,16 @@
 
 One file per worker in the project (not secret: no passwords or private keys in it).
 
+Tailscale (recommended): name the machine as Tailscale shows it; the script asks Tailscale for its address, so it
+works even where MagicDNS is off (for example a server started with `--accept-dns=false`).
+```
+TS_NAME=win-laptop           # the machine's name in `tailscale status`
+SSH_USER=alice               # the worker's user name
+OS=windows
+KEY=~/.ssh/rea_coordinator
+```
+
+Otherwise (same network, or a reverse tunnel):
 ```
 HOST=win-worker              # SSH config alias or user@host
 OS=windows                   # windows | unix

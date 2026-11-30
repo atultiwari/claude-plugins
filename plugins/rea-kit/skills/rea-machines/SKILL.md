@@ -35,17 +35,18 @@ differently in a VM. Ask the user what machines they have; never assume.
 
 1. Coordinator key: on the coordinator, create one if missing
    (`ssh-keygen -t ed25519 -f ~/.ssh/rea_coordinator -N ""`) and show the user its public line.
-2. Choose the connection (references/networking.md): same network, Tailscale, or reverse SSH tunnel. Both
-   Tailscale and the tunnel can be set up, the tunnel as a fallback.
+2. Choose the connection (references/networking.md): **Tailscale by default** (on the coordinator and every
+   worker, same account); a reverse SSH tunnel where Tailscale cannot run; the same network only for quick tests.
+   Avoid hopping through a third machine: it is slower and the study stops whenever that machine is off.
 3. The user copies the bootstrap script to the worker and runs it themselves:
    - Windows, PowerShell as administrator:
-     `powershell -ExecutionPolicy Bypass -File bootstrap-windows.ps1 -CoordinatorKey "<public line>" -Mode Lan`
-     (or `-Mode Tailscale`, or `-Mode Tunnel -VpsHost <host> -VpsUser <user> -TunnelPort 22022`).
-   - macOS/Linux: `bash bootstrap-unix.sh --key "<public line>" --mode lan` (or tailscale / tunnel).
+     `powershell -ExecutionPolicy Bypass -File bootstrap-windows.ps1 -CoordinatorKey "<public line>"`
+     (Tailscale is the default; or `-Mode Tunnel -VpsHost <host> -VpsUser <user> -TunnelPort 22022`, or `-Mode Lan`).
+   - macOS/Linux: `bash bootstrap-unix.sh --key "<public line>"` (Tailscale by default; or `--mode tunnel ...` / `--mode lan`).
    Give the user the exact command with their values filled in. Installing anything (OpenSSH, Python, Tailscale)
    is the owner's choice: the script asks, and the coordinator never installs software on a worker by itself.
-4. Describe the machine in the project: `.rea/machines/<name>.env` (see references/machines-env.md) and a row in
-   docs/MACHINES.md. Add an SSH config alias on the coordinator for it.
+4. Describe the machine in the project: `.rea/machines/<name>.env` (with Tailscale: `TS_NAME`, `SSH_USER`, `OS`,
+   `KEY`; see references/machines-env.md) and a row in docs/MACHINES.md.
 5. `rea-remote.sh <name> ping`, then `install <project actions folder>`, then `start`, then `status`.
 6. Windows workers need Windows signed in (the worker drives the desktop). Ask the owner to turn off sleep and
    the screen lock while runs are going, or accept that runs pause.
@@ -75,8 +76,9 @@ never runs them, so a Linux VPS can analyse a Windows program.
 
 ## Starting on a VPS
 
-The VPS is the coordinator. It cannot reach laptops behind a home router directly, so each worker uses
-Tailscale (the VPS joins the same tailnet) or the reverse SSH tunnel to the VPS. When the study reaches a stage
+The VPS is the coordinator. It cannot reach laptops behind a home router directly, so the VPS joins the same
+Tailscale tailnet as the workers (`sudo tailscale up --accept-dns=false` on a server running other services), or a
+worker that cannot run Tailscale keeps a reverse SSH tunnel to the VPS. When the study reaches a stage
 that needs a worker, stop at a checkpoint and give the user: which OS is needed and why, the bootstrap command
 with values filled in, and what to check afterwards. Resume when `ping` and `status` pass.
 

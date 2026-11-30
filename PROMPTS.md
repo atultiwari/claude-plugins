@@ -121,7 +121,7 @@ Register the rebuild's MCP server with Claude Code and call one tool to check it
 Which machines does this study need? We have <this Mac, a Mac mini, a Windows laptop, a VPS>.
 ```
 ```
-Add my Windows laptop as a worker over <the same network | Tailscale | a reverse SSH tunnel to my VPS>.
+Add my Windows laptop as a worker over Tailscale (or <a reverse SSH tunnel to my VPS | the same network>).
 Give me the exact command to run on it.
 ```
 ```

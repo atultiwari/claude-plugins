@@ -1,6 +1,6 @@
 {
   "name": "rea-kit",
-  "version": "0.2.3",
+  "version": "0.3.0",
   "description": "Study an app with REA, rebuild some or all of it, verify the rebuild against the original, fix the original's proven errors, and run the work across several machines.",
   "author": {
     "name": "atultiwari"

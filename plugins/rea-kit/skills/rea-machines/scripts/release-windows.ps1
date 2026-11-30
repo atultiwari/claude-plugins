@@ -22,8 +22,10 @@ if (Ask "Remove the coordinator's key, so it can no longer sign in?") {
   }
 }
 if (Ask "Delete the worker folder $Bridge (captures already copied to the coordinator)?") { Remove-Item -Recurse -Force $Bridge }
-if (Get-NetFirewallRule -Name "rea-ssh-in" -ErrorAction SilentlyContinue) {
-  if (Ask "Remove the 'rea-kit SSH (Private)' firewall rule?") { Remove-NetFirewallRule -Name "rea-ssh-in" }
+foreach ($r in "rea-ssh-in", "rea-ssh-ts") {
+  if (Get-NetFirewallRule -Name $r -ErrorAction SilentlyContinue) {
+    if (Ask "Remove the firewall rule '$r'?") { Remove-NetFirewallRule -Name $r }
+  }
 }
 if (Ask "Stop and remove the OpenSSH server too (only if nothing else uses it)?") {
   Stop-Service sshd; Set-Service sshd -StartupType Disabled
