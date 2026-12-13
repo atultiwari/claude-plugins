@@ -1,7 +1,7 @@
 {
   "name": "rea-kit",
-  "version": "0.4.0",
-  "description": "Study an app with REA, rebuild some or all of it, verify the rebuild against the original, fix the original's proven errors, and run the work across several machines.",
+  "version": "0.5.0",
+  "description": "Study an app with REA, rebuild some or all of it, verify the rebuild against the original, fix the original's proven errors, run the work across several machines, and run authorised security studies with the owner's itemised permission.",
   "author": {
     "name": "atultiwari"
   },
@@ -12,6 +12,8 @@
     "clean-room",
     "rebuild",
     "verification",
-    "multi-machine"
+    "multi-machine",
+    "security",
+    "android"
   ]
 }

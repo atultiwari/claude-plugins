@@ -16,3 +16,7 @@ copy/export features if the app has them; logcat for values the app logs.
 
 Android safety: never clear the app's data, uninstall, or change device settings without asking; never sign in
 with real accounts; no purchases, no messages; network captures only of the app's own traffic.
+
+Security work (rooted lab, Frida, pinning, getting around root/emulator/Play Integrity checks, DRM,
+server tests) is not part of a study. It needs the owner's itemised permission and the `rea-security` skill,
+whose `references/android-lab.md` also describes one isolated pair of emulators per app.

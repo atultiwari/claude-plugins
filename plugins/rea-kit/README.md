@@ -15,6 +15,7 @@ loop, a fidelity policy for the original's mistakes, a CLI and MCP interface for
 | `rea-verify` | Capture the original's behaviour on test cases and compare the rebuild with it. Depth chosen per project: full, staged, sampled, later or none. |
 | `rea-interfaces` | Give the rebuild a command-line interface and an MCP server from the first features, so agents and tests can call it directly. |
 | `rea-machines` | Add or release worker machines (Windows, macOS, Linux, VMs) driven from a coordinator (a Mac, a Linux box or a VPS), over the same network, Tailscale or a reverse SSH tunnel; health checks and progress reports. |
+| `rea-security` | Run an authorised security study of a mobile app (pentest, bug bounty, "how do people bypass it"): an itemised permission checklist for the owner to tick, a per-app emulator lab, Frida, traffic, protections, paid plans, DRM, server tests, masked secrets, evidence handling and the report to the owner. |
 | `rea-roadmap` | After the study, list what could go beyond the original: corrected errors, outdated data or libraries, missing features, AI features. |
 
 Say what you want in plain words ("study this app", "add my Windows laptop as a worker", "verify the parsing
@@ -35,6 +36,8 @@ features", "what could we add beyond the original?") and Claude picks the skill.
 Only for software you may study: your own, with the owner's consent, under a licence that allows it, or for
 interoperability where the law allows. The kit never copies the original's code, never bypasses DRM or licence
 checks, never types or stores passwords, and never writes to live systems unless you name a test backend.
+The exception is `rea-security`: getting around protections and DRM is done only for the app's owner, item by
+item as their signed checklist allows, on the researcher's own test devices, and reported back to them.
 Worker scripts are run by the machine's owner, ask before each install step, and can be removed with one script.
 
 ## Install

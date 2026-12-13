@@ -48,6 +48,16 @@ Set up a rea-kit study of <app> to document how it works (no rebuild).
 Set up a rea-kit audit of <app> for <accuracy | privacy | security>. No rebuild.
 ```
 
+**Authorised security study (rea-security)**
+```
+I want permission to security-test <app> by <owner>. Use rea-security to make the permission checklist with
+suggested answers for this app, and compare it with their programme page <URL>. Don't start any testing.
+```
+```
+Set up a rea-security study of <app> in <folder>. The owner's goal: <in their words>. Devices: <emulator only |
+also my rooted <phone>>. Testing waits for the signed checklist.
+```
+
 **Adopt a study that started without the kit**
 ```
 Adopt the study in <folder> into rea-kit. Keep my files; add only what's missing.

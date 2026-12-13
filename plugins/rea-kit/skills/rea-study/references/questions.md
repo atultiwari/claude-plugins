@@ -8,7 +8,8 @@ Ask in this order, skipping what the user already said. Say why a question matte
 2. What you have of it: live URL | installer or package (APK/AAB/IPA/EXE/MSI/DMG/app bundle) | a device,
    emulator or VM where it is installed | several. Then the paths or URLs as free text.
 3. Your right to study it: it's mine | the owner gave consent | its licence allows analysis or re-implementation
-   | interoperability. If none applies, stop (see SKILL.md).
+   | interoperability | the owner's signed, itemised checklist (security audits: see `rea-security`). If none
+   applies, stop (see SKILL.md).
 4. Source code for this study: none, do not look for it | available but must not be used | may be used after the
    study, to compare. Also note the domain; for health care, Round 8 applies.
 
@@ -17,7 +18,7 @@ Ask in this order, skipping what the user already said. Say why a question matte
    (a "capability study": e.g. study how a GUI speech-to-text app transcribes, then build your own CLI tool with
    batch processing and other ideas of your own; only the studied capability comes from the original) |
    document how it works (no rebuild) | port to another platform | audit it (accuracy, privacy, security; no
-   rebuild).
+   rebuild). A security audit with active testing goes to the `rea-security` skill.
    For a capability study, also ask as free text: the capability to study, and a short description of the user's
    own product (its form, e.g. CLI, library, service, app; and the features that are the user's own idea).
 6. Scope: the whole app | selected features (pick them after the feature census in Stage 2) | one or a few

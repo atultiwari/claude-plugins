@@ -36,6 +36,10 @@ Follow `references/questions.md`. Use the AskUserQuestion tool, at most 4 questi
 options (the user can always type "Other"). Skip anything the user's message already answers. Rounds that do not
 apply (for example the rebuild rounds for an audit) are skipped. Never ask for a password or a key.
 
+If the goal is a security audit with active testing (hooking, patching, getting around protections, DRM,
+server tests) and the deliverable is a report to the owner, use the `rea-security` skill instead: it adds the
+owner's itemised permission checklist and the security stages.
+
 If the user has no right to study the target (none of: their own software, the owner's consent, a licence that
 allows it, interoperability where the law allows), stop and explain that the kit is only for software they may
 study.
