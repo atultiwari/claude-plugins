@@ -5,6 +5,7 @@ A small Claude Code plugin marketplace.
 | Plugin | What it does |
 |---|---|
 | [rea-kit](plugins/rea-kit/README.md) | Study an app with REA (reverse engineering), rebuild some or all of it, verify the rebuild against the original, fix the original's proven errors, and run the work across several machines. |
+| board | Reports Claude Code sessions, features, phases and blockers to a self-hosted Claude Board. Its source repo is private, so it installs only on the owner's machines. |
 
 ## Starter prompts
 

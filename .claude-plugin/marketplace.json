@@ -21,6 +21,24 @@
         "verification",
         "multi-machine"
       ]
+    },
+    {
+      "name": "board",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/atultiwari/claude-board.git",
+        "path": "plugin",
+        "ref": "main"
+      },
+      "description": "Report Claude Code sessions, features, phases and blockers to a self-hosted Claude Board. Source repo is private (owner's machines only).",
+      "category": "productivity",
+      "keywords": [
+        "kanban",
+        "status",
+        "board",
+        "hooks",
+        "mcp"
+      ]
     }
   ]
 }
