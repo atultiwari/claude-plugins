@@ -9,7 +9,7 @@ expected. After filling, search the written files for `{{`; none may remain.
 | TARGET_NAME | Q2 | The app's name, or its URL for a website |
 | PLATFORM, FRAMEWORK_NOTE | Q1 | FRAMEWORK_NOTE like ", Flutter", or empty |
 | ARTIFACTS | Q2 | Every path, URL or device given |
-| RIGHT_TO_STUDY, CONSENT_LINE | Q3 | CONSENT_LINE: one sentence, e.g. "The owner has given consent." |
+| RIGHT_TO_STUDY, CONSENT_LINE | Q3 | CONSENT_LINE: one sentence, e.g. "The developer, Dr. X, gave an informal OK on <date>: full permission for the study; only publishing, sharing builds outside the user's devices and other use of the clean copy wait for written permission." |
 | SOURCE_CODE_RULE, SOURCE_LINE | Q4 | e.g. "Not available; do not look for it or ask for it." |
 | GOAL_SHORT, GOAL_LONG | Q5 | SHORT without an article ("black-box rebuild", "capability study"); LONG one or two sentences (for a capability study: the capability and the user's product) |
 | SCOPE_RULE | Q6 | "The whole app." / "Selected features, chosen after the census." / "Features X, Y added to <project> on branch rea/<name>." |

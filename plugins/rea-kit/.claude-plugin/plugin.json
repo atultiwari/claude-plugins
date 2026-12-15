@@ -1,7 +1,7 @@
 {
   "name": "rea-kit",
-  "version": "0.5.0",
-  "description": "Study an app with REA, rebuild some or all of it, verify the rebuild against the original, fix the original's proven errors, run the work across several machines, and run authorised security studies with the owner's itemised permission.",
+  "version": "0.6.0",
+  "description": "Study an app with REA, rebuild some or all of it, verify the rebuild against the original, fix the original's proven errors, run the work across several machines, and run authorised security studies with the owner's permission (an informal OK from an owner you know is enough; only publishing and sharing builds wait for written permission).",
   "author": {
     "name": "atultiwari"
   },

@@ -12,3 +12,8 @@ change, restores it, and closes without saving. The main session never drives th
 
 Windows safety: never modify the installation or its registry settings except through the program's own UI
 (logged and restored); ask before installing anything in the VM or touching snapshots.
+
+With the owner's informal OK (`../../../rea-security/references/owner-ok.md`): debugging, hooking (Frida,
+x64dbg), patching the program, and getting past licence or anti-tamper checks to run and observe it are allowed
+on the project's own machines and VMs. Sharing patched builds or the rebuild outside them waits for written
+permission.

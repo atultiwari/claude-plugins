@@ -7,7 +7,8 @@ Ask in this order, skipping what the user already said. Say why a question matte
    game (Unity, Unreal, Godot). For mobile and games, the framework if known ("don't know" is fine).
 2. What you have of it: live URL | installer or package (APK/AAB/IPA/EXE/MSI/DMG/app bundle) | a device,
    emulator or VM where it is installed | several. Then the paths or URLs as free text.
-3. Your right to study it: it's mine | the owner gave consent | its licence allows analysis or re-implementation
+3. Your right to study it: it's mine | the owner, developer or decision maker gave an informal OK (full
+   permission for the study; see `../rea-security/references/owner-ok.md`) | its licence allows analysis or re-implementation
    | interoperability | the owner's signed, itemised checklist (security audits: see `rea-security`). If none
    applies, stop (see SKILL.md).
 4. Source code for this study: none, do not look for it | available but must not be used | may be used after the

@@ -18,5 +18,6 @@ Android safety: never clear the app's data, uninstall, or change device settings
 with real accounts; no purchases, no messages; network captures only of the app's own traffic.
 
 Security work (rooted lab, Frida, pinning, getting around root/emulator/Play Integrity checks, DRM,
-server tests) is not part of a study. It needs the owner's itemised permission and the `rea-security` skill,
+server tests) is allowed in a study when the owner's informal OK is recorded (`../../../rea-security/references/owner-ok.md`);
+otherwise it needs the owner's itemised permission and the `rea-security` skill,
 whose `references/android-lab.md` also describes one isolated pair of emulators per app.

@@ -10,5 +10,6 @@ Observer: play-through scripts in the named environment, recording screens, logs
 rules (scoring, physics constants, drop tables) extract the values from the build and confirm them by play.
 
 Game safety: never touch online multiplayer, accounts, purchases or anti-cheat; offline/single-player only; no
-cheating against other players. Do not bypass DRM or anti-tamper. Reuse of art, music and levels needs the
+cheating against other players. Do not bypass DRM or anti-tamper, unless the owner's informal OK is recorded
+(`../../../rea-security/references/owner-ok.md`), and then only on the project's own devices. Reuse of art, music and levels needs the
 owner's permission and is never published without it.

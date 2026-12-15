@@ -1,5 +1,9 @@
 # The scope gate
 
+With the owner's informal OK (`owner-ok.md`), none of this applies: `docs/SCOPE.md` is one line, "Owner's OK:
+all items Yes, except publishing, sharing builds outside the user's own devices, and other use of the clean
+copy". The rest of this file is for the checklist gate.
+
 ## docs/SCOPE.md
 
 Built from `docs/AUTHORISATION.md` at the start of the study, and rebuilt whenever the owner sends a new answer.

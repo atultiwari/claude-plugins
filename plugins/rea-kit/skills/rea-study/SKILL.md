@@ -38,7 +38,13 @@ apply (for example the rebuild rounds for an audit) are skipped. Never ask for a
 
 If the goal is a security audit with active testing (hooking, patching, getting around protections, DRM,
 server tests) and the deliverable is a report to the owner, use the `rea-security` skill instead: it adds the
-owner's itemised permission checklist and the security stages.
+security stages (and, for an owner the user does not know, the itemised checklist).
+
+The owner's informal OK: when the user says the app's owner, developer or decision maker gave an informal OK,
+follow `../rea-security/references/owner-ok.md`. It is full permission for the study, including running the
+original on rooted or patched devices, hooking, modding and getting past licence or anti-tamper checks to
+observe it. Do not ask for the checklist. Only publishing, sharing builds outside the user's own devices, and
+any other use of the clean copy wait for written permission (a signed contract and checklist).
 
 If the user has no right to study the target (none of: their own software, the owner's consent, a licence that
 allows it, interoperability where the law allows), stop and explain that the kit is only for software they may
